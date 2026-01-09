@@ -53,19 +53,7 @@ func New(operator, x, y, g2, g3, g4 string) (*Operator, error) {
 // Convert position to Lambert93
 func ConvertToLambert93(lat, lon float64) {
 	var point *lambertgo.Point= &lambertgo.Point{lat,lon,0,lambertgo.Meter}
-
-	// Pick the table
-	// var Operators []*Operator = ParseCSV("./network-eligibility.csv")
-
-	// browse the table
-	// for index := range Operators {
-	// 	point.X = float64(index + 1)
-	// 	point.Y = float64(index + 2)
-	// }
-
-	// jaffiche la version lambert des 10 premiere lignes pr eviter un terminal surcharge
 	
-
 	point.ToWGS84(lambertgo.LambertI)
 	point.ToDegree()
 	fmt.Printf("Lambert93 => Latitude:%.5f - Longitude:%.5f",point.Y,point.X)

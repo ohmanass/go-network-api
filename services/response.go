@@ -8,9 +8,7 @@ import (
 	"log"
 )
 
-type JsonResponse struct {
-}
-
+// Get : Call the state API
 func Get() {
 	res, err := http.Get("https://data.geopf.fr/geocodage/search?q=73AvenuedeParisSaint-Mandé")
 	if err != nil {
