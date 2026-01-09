@@ -62,4 +62,7 @@ func main() {
 
 	test, err := coordinates.ParseCSV("./network-eligibility.csv")
 	fmt.Println(test, err)
+
+	fmt.Println("TESTTTTTT RADIUS")
+	coordinates.Radius()
 }

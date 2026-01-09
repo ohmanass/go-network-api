@@ -2,9 +2,10 @@ package coordinates
 
 import (
 	"fmt"
-	"gonetworkapi/coordinates"
+	// "coordinates"
 	"math"
 	"github.com/yageek/lambertgo"
+	"strconv"
 )
 
 const R2G = 30000
@@ -18,14 +19,16 @@ func Hypothenus(lat, lon float64) float64 {
 }
 
 func Radius() {
-	test, err := coordinates.ParseCSV("./network-eligibility.csv")
+	test, err := ParseCSV("./network-eligibility.csv")
 
 	for i := 0; i < len(test); i++ {
 		// Je dois :
 		// - calculer delta d ( c'est l'hypotenuse)
 		// - verifier que celle ci est superieure ou égale au radius 
 		// - gerer le retour 
-		var point *lambertgo.Point= &lambertgo.Point{test[i].X,test[i].Y,0,lambertgo.Meter}
+		c1, err := strconv.ParseFloat(test[i].X, 64)
+		c2, err := strconv.ParseFloat(test[i].Y, 64)
+		var point *lambertgo.Point= &lambertgo.Point{c1,c2,0,lambertgo.Meter}
 		hypo := Hypothenus(point.X, point.Y)
 
 		// on compare d avec radius 3 fois, pour la 2g la 3g et la 4g
